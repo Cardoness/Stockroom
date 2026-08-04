@@ -1,0 +1,205 @@
+:root {
+    font-family: Inter, system-ui;
+    color: #16302b;
+    background: #f3f7f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px max(5vw, 24px);
+    background: #123c32;
+}
+
+nav a {
+    color: #d7eee7;
+    text-decoration: none;
+}
+
+.brand {
+    font-weight: 850;
+    color: white;
+    font-size: 1.2rem;
+}
+
+main {
+    max-width: 1180px;
+    margin: auto;
+    padding: 34px 24px;
+}
+
+header span {
+    font-size: 0.74rem;
+    letter-spacing: 0.15em;
+    color: #087f5b;
+    font-weight: 800;
+}
+
+header h1 {
+    font-size: 2.35rem;
+    margin: 8px 0;
+}
+
+header p {
+    color: #60736e;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.metrics article,
+.panel {
+    background: #fff;
+    border: 1px solid #dce7e3;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px #153d3209;
+}
+
+.metrics article {
+    padding: 18px;
+}
+
+.metrics b,
+.metrics span {
+    display: block;
+}
+
+.metrics b {
+    font-size: 1.55rem;
+}
+
+.metrics span,
+small {
+    color: #74857f;
+    font-size: 0.8rem;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr;
+    gap: 18px;
+}
+
+.panel {
+    padding: 20px;
+    overflow: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    text-align: left;
+    border-bottom: 1px solid #e9efed;
+    padding: 14px 10px;
+}
+
+th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #71817d;
+}
+
+td small {
+    display: block;
+}
+
+.low {
+    background: #fff8e8;
+}
+
+.low em {
+    display: block;
+    color: #b45309;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+form {
+    display: flex;
+    gap: 6px;
+}
+
+input,
+button {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #c9d8d3;
+    border-radius: 7px;
+    min-width: 0;
+}
+
+button {
+    cursor: pointer;
+}
+
+.stack {
+    display: grid;
+    gap: 13px;
+}
+
+.stack label {
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.stack input {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.primary {
+    background: #087f5b;
+    color: #fff;
+    font-weight: 750;
+}
+
+.positive {
+    color: #087f5b;
+    font-weight: 800;
+}
+
+.negative {
+    color: #c2410c;
+    font-weight: 800;
+}
+
+.flash {
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+}
+
+.error {
+    background: #fee2e2;
+}
+
+@media (max-width: 800px) {
+    .metrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    td form {
+        display: grid;
+    }
+}

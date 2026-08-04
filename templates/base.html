@@ -1,0 +1,27 @@
+<!doctype html>
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+
+        <title>Stockroom</title>
+
+        <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    </head>
+
+    <body>
+        <nav>
+            <a href="{{url_for('index')}}" class="brand">Stockroom</a>
+            <a href="{{url_for('history')}}">Transaction history</a>
+        </nav>
+
+        <main>
+            {% for category,message in get_flashed_messages(with_categories=true) %}
+            <div class="flash {{category}}">{{message}}</div>
+            {% endfor %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </body>
+</html>

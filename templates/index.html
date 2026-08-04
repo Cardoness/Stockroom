@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<header>
+    <span>INVENTORY OVERVIEW</span>
+    <h1>Know what is on the shelf.</h1>
+    <p>Every adjustment is recorded in an immutable transaction ledger.</p>
+</header>
+
+<section class="metrics">
+    <article>
+        <b>{{metrics.products}}</b>
+        <span>Products</span>
+    </article>
+
+    <article>
+        <b>{{metrics.units}}</b>
+        <span>Units on hand</span>
+    </article>
+
+    <article>
+        <b>{{metrics.low_stock}}</b>
+        <span>Need reorder</span>
+    </article>
+
+    <article>
+        <b>${{'%.2f'|format(metrics.value)}}</b>
+        <span>Inventory value</span>
+    </article>
+</section>
+
+<div class="layout">
+    <section class="panel">
+        <h2>Current inventory</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>On hand</th>
+                    <th>Reorder at</th>
+                    <th>Adjustment</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in products %}
+                <tr class="{% if p.quantity<=p.reorder_level %}low{% endif %}">
+                    <td>
+                        <strong>{{p.name}}</strong>
+                        <small>{{p.sku}}</small>
+                    </td>
+                    <td>{{p.quantity}}</td>
+                    <td>
+                        {{p.reorder_level}}
+                        {% if p.quantity<=p.reorder_level %}
+                        <em>Reorder</em>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="post" action="{{url_for('adjust',product_id=p.id)}}">
+                            <input type="number" name="amount" placeholder="+/- qty" required>
+                            <input name="note" placeholder="Reason">
+                            <button>Record</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <aside class="panel">
+        <h2>Add product</h2>
+
+        <form method="post" action="{{url_for('add_product')}}" class="stack">
+            <label>
+                SKU
+                <input name="sku" required>
+            </label>
+
+            <label>
+                Name
+                <input name="name" required>
+            </label>
+
+            <label>
+                Reorder level
+                <input type="number" min="0" name="reorder_level" required>
+            </label>
+
+            <label>
+                Unit cost
+                <input type="number" min="0" step=".01" name="unit_cost" required>
+            </label>
+
+            <button class="primary">Add product</button>
+        </form>
+    </aside>
+</div>
+
+{% endblock %}

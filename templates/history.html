@@ -1,0 +1,43 @@
+% extends 'base.html' %}
+{% block content %}
+
+<header>
+    <span>AUDIT TRAIL</span>
+    <h1>Transaction history</h1>
+</header>
+
+<section class="panel">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Change</th>
+                <th>Note</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for t in transactions %}
+            <tr>
+                <td>
+                    <strong>{{t.name}}</strong>
+                    <small>{{t.sku}}</small>
+                </td>
+
+                <td class="{% if t.amount>0 %}positive{% else %}negative{% endif %}">
+                    {{'%+d'|format(t.amount)}}
+                </td>
+                <td>{{t.note or '—'}}</td>
+                <td>{{t.created_at[:19]|replace('T',' ')}} UTC</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No transactions yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}
